@@ -25,6 +25,8 @@ def validate(line):
         raise ValueError("line must not have leading or trailing whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("line must be a single line")
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
+        raise ValueError("line must not contain control characters")
     if not MIN_CHARS <= len(line) <= MAX_CHARS:
         raise ValueError(
             "line must be %d-%d characters, got %d"
